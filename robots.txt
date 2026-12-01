@@ -1,5 +1,4 @@
-
 User-agent: *
 Allow: /
 
-Sitemap: https://gandi1401.github.io/SpeedLink/sitemap.xml
+Sitemap: https://speedlink.pages.dev/sitemap.xml
