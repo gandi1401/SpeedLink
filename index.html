@@ -3,737 +3,341 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#10131d">
-<title>ImagePro Studio 5.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+
+<title>SpeedLink - Tes Kecepatan Internet Gratis</title>
+<meta name="description" content="Tes kecepatan internet gratis untuk mengukur download, upload, ping, dan jitter.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="_B2y1g2DYicpZTq5kWer9slNLcNTV9b-KgLeK2noXPQ">
+<link rel="canonical" href="https://speedlink.pages.dev/">
+
+<meta property="og:title" content="SpeedLink - Tes Kecepatan Internet Gratis">
+<meta property="og:description" content="Uji kecepatan internet dengan mudah dan gratis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://speedlink.pages.dev/">
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4615053770380388" crossorigin="anonymous"></script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+data-cf-beacon='{"token":"9097cf66f36640fba0dc2a31eee97110"}'></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10131d;color:#fff;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#191e2b;border-bottom:1px solid #30394d;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.logo{font-size:20px;font-weight:bold}.logo span{color:#9b80ff}
-button,.file{background:#252e40;color:#fff;border:1px solid #414b60;border-radius:9px;padding:10px 12px;font-size:13px;cursor:pointer}
-button:disabled{opacity:.35}
-.primary{background:#7655ed;border-color:#7655ed}
-.danger{background:#842f42;border-color:#a5485b}
-main{max-width:1200px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px}
-.workspace{min-width:0}
-.stage{height:58vh;min-height:280px;background-color:#090c13;background-image:linear-gradient(45deg,#202638 25%,transparent 25%),linear-gradient(-45deg,#202638 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#202638 75%),linear-gradient(-45deg,transparent 75%,#202638 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;border:1px solid #30394d;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-canvas{max-width:100%;max-height:100%;width:auto;height:auto;touch-action:none}
-.empty{position:absolute;text-align:center;color:#aeb8ca;pointer-events:none;padding:20px}
-.tools{display:flex;gap:7px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
-.tools button{white-space:nowrap}
-.tools button.active{background:#51409a;border-color:#927cff}
-.panel{background:#191e2b;border:1px solid #30394d;border-radius:12px;padding:13px;height:max-content}
-.panel h3{margin:0 0 12px;font-size:17px}
-label{display:block;font-size:12px;color:#b8c1d1;margin:10px 0 5px}
-input,select{width:100%;padding:9px;background:#0e1420;color:white;border:1px solid #39445a;border-radius:8px}
-input[type=range]{padding:0;accent-color:#8b70ff}
-input[type=color]{height:38px;padding:2px}
-input[type=file]{display:none}
-input[type=checkbox]{width:auto}
-.file{display:block;text-align:center}
-.row{display:flex;gap:7px}.row>*{flex:1;min-width:0}
-.actions{display:flex;gap:7px;margin-top:10px}.actions>*{flex:1}
-.hint{font-size:12px;line-height:1.5;color:#aab4c7}
-.section{border-top:1px solid #30394d;margin-top:13px;padding-top:10px}
-.status{font-size:12px;color:#5de0b0;margin-top:10px;min-height:18px}
-[hidden]{display:none!important}
-@media(max-width:750px){
- main{display:flex;flex-direction:column;padding:8px}
- .stage{height:46vh;min-height:250px}
- .panel{order:2}.workspace{order:1}
- header{padding:9px}
+body{margin:0;background:#101827;color:#f4f7fb;font-family:Arial,sans-serif}
+header{background:#172338;padding:16px;border-bottom:1px solid #293b55}
+nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#fff}
+.logo span{color:#28d9a0}
+nav button{background:transparent;color:#dce7f5;border:0;padding:9px;cursor:pointer}
+main{max-width:1000px;margin:20px auto;padding:12px}
+.card{background:#19283e;border:1px solid #2a3d58;border-radius:16px;padding:18px;margin-bottom:15px}
+.hero{text-align:center;padding:25px 12px}
+h1{font-size:27px;margin:5px 0 10px}
+.muted{color:#9eb0c8;line-height:1.6}
+.gauge{width:230px;height:230px;border-radius:50%;margin:22px auto;background:conic-gradient(#20d9a0 0deg,#293b55 0deg);display:flex;align-items:center;justify-content:center;position:relative}
+.gauge:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#19283e}
+.gauge-inner{position:relative;text-align:center}
+#speed{font-size:48px;font-weight:bold}
+.unit{font-size:14px;color:#9eb0c8}
+button.primary{background:#19c995;color:#06251c;border:0;border-radius:10px;padding:14px 25px;font-weight:bold;font-size:16px;cursor:pointer}
+button.primary:disabled{opacity:.5;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#101d30;padding:15px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:23px;margin:7px 0;color:#29dba4}
+.stat small{color:#a8b9ce}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.info{background:#101d30;padding:13px;border-radius:10px}
+.info b{color:#2bdba5}
+.adbox{min-height:80px;text-align:center;overflow:hidden}
+.history-item{display:flex;justify-content:space-between;border-bottom:1px solid #30415a;padding:10px 0;gap:10px}
+footer{text-align:center;color:#8fa2bb;padding:25px 12px}
+footer a{color:#2bdba5;text-decoration:none;margin:5px}
+.page{display:none}
+.page.active{display:block}
+input{background:#101d30;color:white;border:1px solid #354965;padding:10px;border-radius:8px}
+@media(max-width:600px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .info-grid{grid-template-columns:1fr}
+ h1{font-size:23px}
+ main{padding:8px}
+ .gauge{width:210px;height:210px}
+ .gauge:before{width:174px;height:174px}
 }
 </style>
 </head>
+
 <body>
+
+<!-- Adsterra Social Bar -->
+<script data-cfasync="false" src="https://bauval.org/14/624108f64a6e826fa6fee4e402ab633c"></script>
+
 <header>
- <div class="logo">Image<span>Pro</span> <small style="font-size:11px">STUDIO 5.0</small></div>
- <div class="row" style="flex:0">
-  <button id="undo" title="Undo">↶</button>
-  <button id="redo" title="Redo">↷</button>
-  <button class="primary" id="exportTop">Export</button>
+<nav>
+ <div class="logo">Speed<span>Link</span></div>
+ <div>
+  <button onclick="showPage('home')">Beranda</button>
+  <button onclick="showPage('about')">Tentang</button>
+  <button onclick="showPage('privacy')">Privasi</button>
+  <button onclick="showPage('contact')">Kontak</button>
  </div>
+</nav>
 </header>
 
 <main>
-<section class="workspace">
- <div class="stage">
-  <canvas id="canvas" width="900" height="600"></canvas>
-  <div class="empty" id="empty">
-   <b style="font-size:20px;color:white">ImagePro Studio</b>
-   <p>Upload foto untuk mulai mengedit</p>
+
+<section id="home" class="page active">
+
+<div class="card hero">
+ <h1>Tes Kecepatan Internet</h1>
+ <p class="muted">Ukur kecepatan koneksi internet kamu secara gratis.</p>
+
+ <div class="gauge" id="gauge">
+  <div class="gauge-inner">
+   <div id="speed">0.00</div>
+   <div class="unit">Mbps</div>
   </div>
  </div>
- <div class="tools">
-  <button class="active" data-tool="select">Pilih</button>
-  <button data-tool="crop">Crop</button>
-  <button data-tool="erase">Penghapus</button>
-  <button data-tool="text">Tulisan</button>
-  <button data-tool="overlay">Overlay</button>
-  <button data-tool="adjust">Warna</button>
-  <button data-tool="resize">Resize</button>
-  <button data-tool="transform">Putar/Flip</button>
-  <button data-tool="background">Background</button>
+
+ <button class="primary" id="startBtn" onclick="startTest()">MULAI TES</button>
+ <p class="muted" id="status">Siap melakukan pengujian</p>
+</div>
+
+<div class="card">
+ <div class="stats">
+  <div class="stat"><small>Download</small><strong id="download">0.00</strong><small>Mbps</small></div>
+  <div class="stat"><small>Upload</small><strong id="upload">0.00</strong><small>Mbps</small></div>
+  <div class="stat"><small>Ping</small><strong id="ping">0</strong><small>ms</small></div>
+  <div class="stat"><small>Jitter</small><strong id="jitter">0</strong><small>ms</small></div>
  </div>
- <p class="hint">Foto diproses langsung di browser. Tidak perlu API atau mengirim foto ke server.</p>
+</div>
+
+<div class="card">
+ <h3>Informasi Koneksi</h3>
+ <div class="info-grid">
+  <div class="info">Provider / ISP<br><b id="isp">Memeriksa...</b></div>
+  <div class="info">Alamat IP<br><b id="ip">Memeriksa...</b></div>
+  <div class="info">Lokasi<br><b id="location">-</b></div>
+  <div class="info">Server tes<br><b>Cloudflare Global</b></div>
+ </div>
+</div>
+
+<div class="card adbox">
+ <p class="muted">Iklan</p>
+ <!-- Adsterra Native Banner -->
+ <script async="async" data-cfasync="false" src="https://bauval.org/21/f5111578de558bb8761f9dd1ceac2ad1"></script>
+ <div id="container-f5111578de558bb8761f9dd1ceac2ad1"></div>
+</div>
+
+<div class="card">
+ <h3>Riwayat Tes</h3>
+ <div id="history"><p class="muted">Belum ada riwayat tes.</p></div>
+ <button onclick="clearHistory()">Hapus Riwayat</button>
+</div>
+
+<div class="card">
+ <h3>Tentang SpeedLink</h3>
+ <p class="muted">SpeedLink adalah alat pengujian kecepatan internet berbasis browser. Pengujian dilakukan langsung dari perangkat pengguna.</p>
+</div>
+
 </section>
 
-<aside class="panel">
- <h3 id="title">Proyek baru</h3>
-
- <div id="start">
-  <label class="file primary">＋ Upload foto utama
-   <input type="file" id="upload" accept="image/*">
-  </label>
-  <p class="hint">Pilih foto JPG, PNG, atau WebP dari HP.</p>
+<section id="about" class="page">
+ <div class="card">
+  <h1>Tentang SpeedLink</h1>
+  <p class="muted">SpeedLink merupakan layanan tes kecepatan internet gratis yang membantu pengguna mengetahui performa koneksi internet.</p>
+  <h3>Fitur</h3>
+  <ul class="muted">
+   <li>Pengukuran download</li>
+   <li>Pengukuran upload</li>
+   <li>Pengukuran ping dan jitter</li>
+   <li>Informasi provider internet</li>
+   <li>Riwayat hasil pengujian</li>
+  </ul>
  </div>
+</section>
 
- <div id="editor" hidden>
-
-  <div id="selectPanel">
-   <p class="hint">Pilih tulisan pada foto untuk memindahkan atau mengubah ukurannya. Gunakan Undo jika salah.</p>
-   <button id="reset" style="width:100%">Kembalikan foto awal</button>
-  </div>
-
-  <div id="cropPanel" hidden>
-   <p class="hint">Tarik jari di atas foto untuk menentukan area crop.</p>
-   <label>Rasio crop</label>
-   <select id="ratio">
-    <option value="free">Bebas</option>
-    <option value="1">1:1</option>
-    <option value="1.333333">4:3</option>
-    <option value="1.777778">16:9</option>
-    <option value=".5625">9:16</option>
-   </select>
-   <div class="actions">
-    <button class="primary" id="applyCrop">Terapkan Crop</button>
-    <button id="cancelCrop">Batal</button>
-   </div>
-  </div>
-
-  <div id="erasePanel" hidden>
-   <p class="hint">Usap bagian foto yang ingin dihapus. Bagian yang dihapus menjadi transparan dan memperlihatkan background di belakangnya.</p>
-   <label>Ukuran kuas: <span id="brushValue">35</span> px</label>
-   <input id="brush" type="range" min="3" max="250" value="35">
-   <button id="clearErase" style="width:100%;margin-top:10px">Batalkan penghapusan terakhir</button>
-  </div>
-
-  <div id="textPanel" hidden>
-   <label>Isi tulisan</label>
-   <input id="textInput" type="text" placeholder="Tulis sesuatu...">
-   <div class="row">
-    <div><label>Warna tulisan</label><input id="textColor" type="color" value="#ffffff"></div>
-    <div><label>Warna efek</label><input id="effectColor" type="color" value="#805cff"></div>
-   </div>
-   <label>Efek tulisan</label>
-   <select id="textStyle">
-    <option value="normal">Normal</option>
-    <option value="3d">3D</option>
-    <option value="neon">Neon</option>
-    <option value="gold">Gold</option>
-    <option value="outline">Outline</option>
-    <option value="shadow">Shadow</option>
-    <option value="gradient">Gradient</option>
-   </select>
-   <label>Ukuran tulisan: <span id="fontValue">48</span> px</label>
-   <input id="fontSize" type="range" min="12" max="240" value="48">
-   <label>Jenis font</label>
-   <select id="font">
-    <option>Arial</option>
-    <option>Georgia</option>
-    <option>Impact</option>
-    <option>Verdana</option>
-    <option>Courier New</option>
-    <option>Trebuchet MS</option>
-   </select>
-   <label>Ketebalan</label>
-   <select id="weight">
-    <option value="700">Tebal</option>
-    <option value="400">Normal</option>
-    <option value="900">Extra tebal</option>
-   </select>
-   <div class="actions">
-    <button class="primary" id="addText">Tambah tulisan</button>
-    <button id="deleteText">Hapus pilihan</button>
-   </div>
-   <p class="hint">Gunakan alat Pilih. Seret tulisan untuk memindahkan. Gunakan dua jari untuk memperbesar atau mengecilkan tulisan.</p>
-  </div>
-
-  <div id="overlayPanel" hidden>
-   <label class="file">＋ Pilih foto overlay
-    <input type="file" id="overlayFile" accept="image/*">
-   </label>
-   <label>Ukuran overlay: <span id="overlaySizeValue">50</span>%</label>
-   <input id="overlaySize" type="range" min="5" max="150" value="50">
-   <label>Transparansi: <span id="opacityValue">100</span>%</label>
-   <input id="opacity" type="range" min="5" max="100" value="100">
-   <div class="actions">
-    <button class="primary" id="applyOverlay">Terapkan overlay</button>
-    <button id="cancelOverlay">Batal</button>
-   </div>
-   <p class="hint">Overlay ditambahkan di tengah foto utama.</p>
-  </div>
-
-  <div id="adjustPanel" hidden>
-   <label>Kecerahan: <span id="brightValue">100</span>%</label>
-   <input id="bright" type="range" min="0" max="200" value="100">
-   <label>Kontras: <span id="contrastValue">100</span>%</label>
-   <input id="contrast" type="range" min="0" max="200" value="100">
-   <label>Saturasi: <span id="satValue">100</span>%</label>
-   <input id="sat" type="range" min="0" max="200" value="100">
-   <label>Filter</label>
-   <select id="filter">
-    <option value="none">Normal</option>
-    <option value="grayscale(1)">Hitam putih</option>
-    <option value="sepia(1)">Sepia</option>
-    <option value="saturate(1.8)">Vivid</option>
-    <option value="contrast(1.3)">Kontras</option>
-    <option value="hue-rotate(35deg)">Warna hangat</option>
-   </select>
-   <button class="primary" id="applyAdjust" style="width:100%;margin-top:12px">Terapkan warna</button>
-  </div>
-
-  <div id="resizePanel" hidden>
-   <div class="row">
-    <div><label>Lebar px</label><input type="number" id="widthInput" min="1" max="8000"></div>
-    <div><label>Tinggi px</label><input type="number" id="heightInput" min="1" max="8000"></div>
-   </div>
-   <label><input type="checkbox" id="keepRatio" checked> Pertahankan rasio</label>
-   <button class="primary" id="applyResize" style="width:100%;margin-top:12px">Ubah ukuran</button>
-  </div>
-
-  <div id="transformPanel" hidden>
-   <div class="row">
-    <button id="rotateLeft">↶ Putar kiri</button>
-    <button id="rotateRight">↷ Putar kanan</button>
-   </div>
-   <div class="row" style="margin-top:8px">
-    <button id="flipH">↔ Balik horizontal</button>
-    <button id="flipV">↕ Balik vertikal</button>
-   </div>
-  </div>
-
-  <div id="backgroundPanel" hidden>
-   <p class="hint">Background terlihat pada area foto yang telah dihapus dengan alat Penghapus.</p>
-   <label>Warna background</label>
-   <input id="bgColor" type="color" value="#ffffff">
-   <button class="primary" id="applyColor" style="width:100%;margin-top:8px">Gunakan warna</button>
-   <label>Atau pilih foto background</label>
-   <label class="file">＋ Upload foto background
-    <input type="file" id="bgFile" accept="image/*">
-   </label>
-   <button id="removeBg" style="width:100%;margin-top:8px">Hapus foto background</button>
-  </div>
-
-  <div class="section">
-   <label>Format hasil</label>
-   <select id="format">
-    <option value="image/png">PNG</option>
-    <option value="image/jpeg">JPG</option>
-    <option value="image/webp">WebP</option>
-   </select>
-   <label>Kualitas: <span id="qualityValue">92</span>%</label>
-   <input id="quality" type="range" min="40" max="100" value="92">
-   <button class="primary" id="download" style="width:100%;margin-top:12px">⬇ Download hasil</button>
-  </div>
-  <div class="status" id="status"></div>
+<section id="privacy" class="page">
+ <div class="card">
+  <h1>Kebijakan Privasi</h1>
+  <p class="muted">SpeedLink menghargai privasi pengunjung.</p>
+  <h3>Data Pengujian</h3>
+  <p class="muted">Pengujian kecepatan dilakukan melalui koneksi browser ke server pengujian. Hasil riwayat disimpan secara lokal pada perangkat pengguna.</p>
+  <h3>Cookie dan Iklan</h3>
+  <p class="muted">Situs ini dapat menggunakan layanan pihak ketiga seperti Google AdSense dan Adsterra untuk menampilkan iklan. Penyedia iklan dapat menggunakan cookie atau teknologi serupa sesuai kebijakan mereka.</p>
+  <h3>Kontak</h3>
+  <p class="muted">Jika ada pertanyaan mengenai privasi, silakan hubungi pengelola melalui halaman Kontak.</p>
  </div>
-</aside>
+</section>
+
+<section id="contact" class="page">
+ <div class="card">
+  <h1>Kontak</h1>
+  <p class="muted">Untuk pertanyaan, saran, atau laporan masalah terkait SpeedLink, silakan hubungi pengelola melalui email.</p>
+  <p>Email: <b>speedlink.contact@gmail.com</b></p>
+  <p class="muted">Catatan: alamat email di atas perlu diganti dengan alamat email aktif milik pengelola jika berbeda.</p>
+ </div>
+</section>
+
 </main>
 
+<footer>
+ <p>© 2026 SpeedLink. All rights reserved.</p>
+ <a href="#" onclick="showPage('home');return false">Beranda</a>
+ <a href="#" onclick="showPage('about');return false">Tentang</a>
+ <a href="#" onclick="showPage('privacy');return false">Privasi</a>
+ <a href="#" onclick="showPage('contact');return false">Kontak</a>
+</footer>
+
 <script>
-(()=>{
-"use strict";
 const $=id=>document.getElementById(id);
-const canvas=$("canvas"),ctx=canvas.getContext("2d");
-let base=null,original=null,bgImage=null;
-let texts=[],selected=-1,tool="select";
-let history=[],future=[],crop=null;
-let brush=35,drawing=false,last=null;
-let overlay=null;
-let pointers=new Map(),pinchStart=null,dragOffset={x:0,y:0};
-let eraseSnapshotTaken=false;
 
-const say=t=>$("status").textContent=t;
-const has=()=>!!base;
-const makeCanvas=(w,h)=>{
- const c=document.createElement("canvas");
- c.width=w;c.height=h;return c;
-};
-function fit(w,h){
- const s=Math.min(1,2600/Math.max(w,h));
- return [Math.max(1,Math.round(w*s)),Math.max(1,Math.round(h*s))];
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ window.scrollTo(0,0);
 }
-function imageFile(file,callback){
- if(!file)return;
- const url=URL.createObjectURL(file),img=new Image();
- img.onload=()=>{URL.revokeObjectURL(url);callback(img)};
- img.onerror=()=>{URL.revokeObjectURL(url);alert("Foto tidak dapat dibuka.")};
- img.src=url;
-}
-function copyCanvas(source){
- const c=makeCanvas(source.width,source.height);
- c.getContext("2d").drawImage(source,0,0);
- return c;
-}
-function cloneState(){
- return {
-  pixels:base.getContext("2d").getImageData(0,0,base.width,base.height),
-  w:base.width,h:base.height,
-  bg:bgImage,color:$("bgColor").value,
-  texts:JSON.parse(JSON.stringify(texts))
- };
-}
-function save(){
- if(!has())return;
+
+async function getInfo(){
  try{
-  history.push(cloneState());
-  if(history.length>12)history.shift();
-  future=[];
-  buttons();
- }catch(e){say("Memori HP terbatas. Coba foto lebih kecil.");}
+  const r=await fetch('https://ipapi.co/json/');
+  const d=await r.json();
+  $('isp').textContent=d.org||d.network||'Tidak diketahui';
+  $('ip').textContent=d.ip||'-';
+  $('location').textContent=[d.city,d.country_name].filter(Boolean).join(', ')||'-';
+ }catch(e){
+  $('isp').textContent='Tidak tersedia';
+  $('ip').textContent='Tidak tersedia';
+ }
 }
-function restore(s){
- base=makeCanvas(s.w,s.h);
- base.getContext("2d").putImageData(s.pixels,0,0);
- bgImage=s.bg;
- $("bgColor").value=s.color;
- texts=s.texts;
- selected=-1;
- crop=null;
- render();
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+
+async function pingTest(){
+ let values=[];
+ for(let i=0;i<5;i++){
+  const t=performance.now();
+  try{
+   await fetch('https://speed.cloudflare.com/__down?bytes=0&cache='+Math.random(),{cache:'no-store'});
+   values.push(performance.now()-t);
+  }catch(e){}
+  await sleep(150);
+ }
+ if(!values.length)return {ping:0,jitter:0};
+ const avg=values.reduce((a,b)=>a+b,0)/values.length;
+ const diffs=values.slice(1).map((v,i)=>Math.abs(v-values[i]));
+ const jit=diffs.length?diffs.reduce((a,b)=>a+b,0)/diffs.length:0;
+ return {ping:avg,jitter:jit};
 }
-function buttons(){
- $("undo").disabled=!history.length;
- $("redo").disabled=!future.length;
+
+async function downloadTest(){
+ const sizes=[1000000,5000000,10000000];
+ let best=0;
+ for(const size of sizes){
+  const start=performance.now();
+  const response=await fetch('https://speed.cloudflare.com/__down?bytes='+size+'&cache='+Math.random(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Tes download gagal');
+  const data=await response.arrayBuffer();
+  const seconds=(performance.now()-start)/1000;
+  const mbps=(data.byteLength*8/1000000)/seconds;
+  if(mbps>best)best=mbps;
+ }
+ return best;
 }
-function undo(){
- if(!history.length)return;
+
+async function uploadTest(){
+ const sizes=[500000,2000000,5000000];
+ let best=0;
+ for(const size of sizes){
+  const data=new Uint8Array(size);
+  crypto.getRandomValues(data.subarray(0,Math.min(size,65536)));
+  const start=performance.now();
+  const response=await fetch('https://speed.cloudflare.com/__up',{
+   method:'POST',
+   body:data,
+   headers:{'Content-Type':'application/octet-stream'}
+  });
+  if(!response.ok)throw new Error('Tes upload gagal');
+  await response.text();
+  const seconds=(performance.now()-start)/1000;
+  const mbps=(size*8/1000000)/seconds;
+  if(mbps>best)best=mbps;
+ }
+ return best;
+}
+
+function showSpeed(v){
+ $('speed').textContent=v.toFixed(2);
+ const deg=Math.min(360,Math.max(0,v/200*360));
+ $('gauge').style.background=`conic-gradient(#20d9a0 ${deg}deg,#293b55 ${deg}deg)`;
+}
+
+async function startTest(){
+ const btn=$('startBtn');
+ btn.disabled=true;
+ $('download').textContent='...';
+ $('upload').textContent='...';
+ $('ping').textContent='...';
+ $('jitter').textContent='...';
+ showSpeed(0);
+
  try{
-  future.push(cloneState());
-  restore(history.pop());
-  buttons();
-  say("Perubahan dibatalkan.");
- }catch(e){say("Undo gagal karena memori terbatas.");}
-}
-function redo(){
- if(!future.length)return;
- try{
-  history.push(cloneState());
-  restore(future.pop());
-  buttons();
-  say("Perubahan dikembalikan.");
- }catch(e){say("Redo gagal karena memori terbatas.");}
-}
-$("undo").onclick=undo;
-$("redo").onclick=redo;
+  $('status').textContent='Mengukur ping dan jitter...';
+  const p=await pingTest();
+  $('ping').textContent=p.ping.toFixed(0);
+  $('jitter').textContent=p.jitter.toFixed(1);
 
-function drawBackground(c){
- if(bgImage){
-  const r=Math.max(c.canvas.width/bgImage.width,c.canvas.height/bgImage.height);
-  const w=bgImage.width*r,h=bgImage.height*r;
-  c.drawImage(bgImage,(c.canvas.width-w)/2,(c.canvas.height-h)/2,w,h);
- }else{
-  c.fillStyle=$("bgColor").value;
-  c.fillRect(0,0,c.canvas.width,c.canvas.height);
+  $('status').textContent='Mengukur kecepatan download...';
+  const down=await downloadTest();
+  $('download').textContent=down.toFixed(2);
+  showSpeed(down);
+
+  $('status').textContent='Mengukur kecepatan upload...';
+  const up=await uploadTest();
+  $('upload').textContent=up.toFixed(2);
+
+  $('status').textContent='Pengujian selesai!';
+  saveResult({down,up,ping:p.ping,jitter:p.jitter,date:new Date().toLocaleString('id-ID')});
+ }catch(e){
+  $('status').textContent='Tes gagal. Periksa koneksi internet lalu coba lagi.';
+  console.error(e);
+ }finally{
+  btn.disabled=false;
  }
 }
-function drawText(c,o,box=false){
- c.save();
- c.translate(o.x,o.y);
- c.rotate(o.angle||0);
- c.font=`${o.weight} ${o.size}px "${o.font}"`;
- c.textAlign="center";
- c.textBaseline="middle";
- const style=o.style;
- if(style==="3d"){
-  for(let i=10;i>0;i--){
-   c.fillStyle=i%2?"#54320e":o.effect;
-   c.fillText(o.text,i*1.4,i*1.4);
-  }
-  c.fillStyle=o.color;c.fillText(o.text,0,0);
- }else if(style==="neon"){
-  c.shadowColor=o.effect;c.shadowBlur=24;
-  c.strokeStyle=o.effect;c.lineWidth=4;c.strokeText(o.text,0,0);
-  c.fillStyle=o.color;c.fillText(o.text,0,0);
- }else if(style==="gold"){
-  const g=c.createLinearGradient(0,-o.size/2,0,o.size/2);
-  g.addColorStop(0,"#fff7b0");
-  g.addColorStop(.4,"#d79a22");
-  g.addColorStop(.6,"#fff0a0");
-  g.addColorStop(1,"#8c510b");
-  c.strokeStyle="#59380b";c.lineWidth=2;
-  c.strokeText(o.text,0,0);c.fillStyle=g;c.fillText(o.text,0,0);
- }else if(style==="outline"){
-  c.lineWidth=Math.max(2,o.size/14);
-  c.strokeStyle=o.effect;c.strokeText(o.text,0,0);
-  c.fillStyle=o.color;c.fillText(o.text,0,0);
- }else if(style==="shadow"){
-  c.shadowColor=o.effect;c.shadowBlur=10;
-  c.shadowOffsetX=5;c.shadowOffsetY=5;
-  c.fillStyle=o.color;c.fillText(o.text,0,0);
- }else if(style==="gradient"){
-  const g=c.createLinearGradient(-o.size*2,0,o.size*2,0);
-  g.addColorStop(0,o.color);g.addColorStop(1,o.effect);
-  c.fillStyle=g;c.fillText(o.text,0,0);
- }else{
-  c.fillStyle=o.color;c.fillText(o.text,0,0);
- }
- if(box){
-  const w=c.measureText(o.text).width+24,h=o.size*1.55;
-  c.shadowBlur=0;c.strokeStyle="#53d9ff";c.lineWidth=2;
-  c.setLineDash([6,4]);c.strokeRect(-w/2,-h/2,w,h);
- }
- c.restore();
-}
-function render(){
- if(!has())return;
- canvas.width=base.width;
- canvas.height=base.height;
- drawBackground(ctx);
- ctx.drawImage(base,0,0);
- texts.forEach((t,i)=>drawText(ctx,t,i===selected));
-}
-function point(e){
- const r=canvas.getBoundingClientRect();
- return {
-  x:(e.clientX-r.left)*canvas.width/r.width,
-  y:(e.clientY-r.top)*canvas.height/r.height
- };
-}
-function openEditor(){
- $("empty").hidden=true;
- $("start").hidden=true;
- $("editor").hidden=false;
- $("widthInput").value=base.width;
- $("heightInput").value=base.height;
- render();buttons();
-}
-$("upload").onchange=e=>{
- imageFile(e.target.files[0],img=>{
-  const [w,h]=fit(img.width,img.height);
-  base=makeCanvas(w,h);
-  base.getContext("2d").drawImage(img,0,0,w,h);
-  original=copyCanvas(base);
-  bgImage=null;texts=[];selected=-1;
-  history=[];future=[];
-  openEditor();say("Foto berhasil dimuat.");
- });
-};
 
-function activate(name){
- if(!has()){say("Upload foto terlebih dahulu.");return;}
- tool=name;
- document.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool===name));
- const names={
-  select:"Pilih & edit",crop:"Crop foto",erase:"Penghapus manual",
-  text:"Tulisan & efek",overlay:"Overlay foto",adjust:"Warna & filter",
-  resize:"Resize foto",transform:"Putar dan flip",background:"Background"
- };
- $("title").textContent=names[name];
- ["select","crop","erase","text","overlay","adjust","resize","transform","background"].forEach(n=>{
-  $(n+"Panel").hidden=n!==name;
- });
- if(name==="crop"){crop=null;say("Tarik jari untuk membuat area crop.");}
- if(name==="erase")say("Usap bagian foto yang ingin dihapus.");
- if(name==="text")say("Tambah tulisan atau pilih tulisan yang sudah ada.");
-}
-document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>activate(b.dataset.tool));
-
-function textHit(p,t){
- const dx=p.x-t.x,dy=p.y-t.y,angle=-(t.angle||0);
- const x=dx*Math.cos(angle)-dy*Math.sin(angle);
- const y=dx*Math.sin(angle)+dy*Math.cos(angle);
- const c=ctx;
- c.save();c.font=`${t.weight} ${t.size}px "${t.font}"`;
- const w=c.measureText(t.text).width+25;
- c.restore();
- return Math.abs(x)<w/2&&Math.abs(y)<t.size*.8;
-}
-function cropRect(){
- if(!crop)return null;
- let x=Math.min(crop.x,crop.x+crop.w);
- let y=Math.min(crop.y,crop.y+crop.h);
- let w=Math.abs(crop.w),h=Math.abs(crop.h);
- const ratio=$("ratio").value;
- if(ratio!=="free"&&w>0&&h>0){
-  const r=+ratio;
-  if(w/h>r)w=h*r;else h=w/r;
-  x=crop.w<0?crop.x-w:crop.x;
-  y=crop.h<0?crop.y-h:crop.y;
- }
- x=Math.max(0,Math.min(x,base.width));
- y=Math.max(0,Math.min(y,base.height));
- w=Math.min(w,base.width-x);
- h=Math.min(h,base.height-y);
- return {x,y,w,h};
-}
-function paintCropPreview(){
- render();
- const r=cropRect();
- if(!r)return;
- ctx.save();
- ctx.fillStyle="rgba(0,0,0,.42)";
- ctx.fillRect(0,0,canvas.width,canvas.height);
- ctx.clearRect(r.x,r.y,r.w,r.h);
- ctx.drawImage(base,r.x,r.y,r.w,r.h,r.x,r.y,r.w,r.h);
- ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.setLineDash([8,5]);
- ctx.strokeRect(r.x,r.y,r.w,r.h);
- ctx.restore();
+function saveResult(data){
+ let h=JSON.parse(localStorage.getItem('speedlink_history')||'[]');
+ h.unshift(data);
+ h=h.slice(0,10);
+ localStorage.setItem('speedlink_history',JSON.stringify(h));
+ renderHistory();
 }
 
-canvas.addEventListener("pointerdown",e=>{
- if(!has())return;
- canvas.setPointerCapture(e.pointerId);
- const p=point(e);
- pointers.set(e.pointerId,p);
- if(tool==="select"&&pointers.size===2&&selected>=0){
-  const pts=[...pointers.values()];
-  pinchStart={
-   distance:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),
-   size:texts[selected].size
-  };
+function renderHistory(){
+ const h=JSON.parse(localStorage.getItem('speedlink_history')||'[]');
+ if(!h.length){
+  $('history').innerHTML='<p class="muted">Belum ada riwayat tes.</p>';
   return;
  }
- last=p;drawing=true;
- if(tool==="crop"){
-  crop={x:p.x,y:p.y,w:0,h:0};
- }else if(tool==="erase"){
-  save();eraseSnapshotTaken=true;
-  eraseAt(p,p);
- }else if(tool==="select"){
-  selected=-1;
-  for(let i=texts.length-1;i>=0;i--){
-   if(textHit(p,texts[i])){
-    selected=i;
-    save();
-    dragOffset={x:p.x-texts[i].x,y:p.y-texts[i].y};
-    break;
-   }
-  }
-  render();
- }
-});
-function eraseAt(a,b){
- const c=base.getContext("2d");
- c.save();
- c.globalCompositeOperation="destination-out";
- c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);
- c.lineWidth=brush;c.lineCap="round";c.lineJoin="round";c.stroke();
- c.beginPath();c.arc(b.x,b.y,brush/2,0,Math.PI*2);c.fill();
- c.restore();
+ $('history').innerHTML=h.map(x=>`
+  <div class="history-item">
+   <div><b>${x.down.toFixed(2)} / ${x.up.toFixed(2)} Mbps</b><br><small class="muted">${x.date}</small></div>
+   <div class="muted">Ping ${x.ping.toFixed(0)} ms</div>
+  </div>`).join('');
 }
-canvas.addEventListener("pointermove",e=>{
- if(!has())return;
- const p=point(e);
- if(pointers.has(e.pointerId))pointers.set(e.pointerId,p);
- if(tool==="select"&&pinchStart&&pointers.size>=2&&selected>=0){
-  const pts=[...pointers.values()];
-  const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
-  texts[selected].size=Math.max(8,Math.min(500,pinchStart.size*d/Math.max(1,pinchStart.distance)));
-  render();return;
+
+function clearHistory(){
+ if(confirm('Hapus semua riwayat tes?')){
+  localStorage.removeItem('speedlink_history');
+  renderHistory();
  }
- if(!drawing)return;
- if(tool==="crop"&&crop){
-  crop.w=p.x-crop.x;crop.h=p.y-crop.y;
-  paintCropPreview();
- }else if(tool==="erase"&&last){
-  eraseAt(last,p);last=p;render();
- }else if(tool==="select"&&selected>=0){
-  texts[selected].x=p.x-dragOffset.x;
-  texts[selected].y=p.y-dragOffset.y;
-  render();
- }
-});
-function endPointer(e){
- pointers.delete(e.pointerId);
- if(pointers.size<2)pinchStart=null;
- if(!drawing)return;
- drawing=false;
- if(tool==="erase"){render();say("Area terhapus. Gunakan Undo jika salah.");}
- if(tool==="crop")say("Tekan Terapkan Crop jika sudah sesuai.");
 }
-canvas.addEventListener("pointerup",endPointer);
-canvas.addEventListener("pointercancel",endPointer);
 
-$("brush").oninput=e=>{
- brush=+e.target.value;$("brushValue").textContent=brush;
-};
-$("clearErase").onclick=undo;
-
-$("applyCrop").onclick=()=>{
- const r=cropRect();
- if(!r||r.w<5||r.h<5){say("Buat area crop terlebih dahulu.");return;}
- save();
- const c=makeCanvas(Math.round(r.w),Math.round(r.h));
- c.getContext("2d").drawImage(base,r.x,r.y,r.w,r.h,0,0,c.width,c.height);
- base=c;texts=[];selected=-1;crop=null;
- render();say("Crop selesai.");
-};
-$("cancelCrop").onclick=()=>{crop=null;render();};
-
-$("fontSize").oninput=e=>$("fontValue").textContent=e.target.value;
-$("addText").onclick=()=>{
- const value=$("textInput").value.trim();
- if(!value){say("Masukkan tulisan terlebih dahulu.");return;}
- save();
- texts.push({
-  text:value,x:base.width/2,y:base.height/2,
-  size:+$("fontSize").value,color:$("textColor").value,
-  effect:$("effectColor").value,style:$("textStyle").value,
-  font:$("font").value,weight:$("weight").value,angle:0
- });
- selected=texts.length-1;render();
- say("Tulisan ditambahkan. Gunakan alat Pilih untuk memindahkan.");
-};
-$("deleteText").onclick=()=>{
- if(selected<0){say("Pilih tulisan menggunakan alat Pilih terlebih dahulu.");return;}
- save();texts.splice(selected,1);selected=-1;render();say("Tulisan dihapus.");
-};
-$("reset").onclick=()=>{
- if(!original)return;
- save();base=copyCanvas(original);texts=[];bgImage=null;selected=-1;
- render();say("Foto awal dipulihkan.");
-};
-
-$("overlayFile").onchange=e=>{
- imageFile(e.target.files[0],img=>{overlay=img;say("Overlay siap digunakan.");});
-};
-$("overlaySize").oninput=e=>$("overlaySizeValue").textContent=e.target.value;
-$("opacity").oninput=e=>$("opacityValue").textContent=e.target.value;
-$("applyOverlay").onclick=()=>{
- if(!overlay){say("Pilih foto overlay terlebih dahulu.");return;}
- save();
- const maxW=base.width*(+$("overlaySize").value/100);
- const ratio=Math.min(maxW/overlay.width,base.height*.85/overlay.height);
- const w=overlay.width*ratio,h=overlay.height*ratio;
- const b=base.getContext("2d");
- b.save();b.globalAlpha=+$("opacity").value/100;
- b.drawImage(overlay,(base.width-w)/2,(base.height-h)/2,w,h);
- b.restore();
- overlay=null;render();say("Overlay diterapkan.");
-};
-$("cancelOverlay").onclick=()=>{overlay=null;say("Overlay dibatalkan.");};
-
-function adjustmentFilter(){
- return `brightness(${$("bright").value}%) contrast(${$("contrast").value}%) saturate(${$("sat").value}%) ${$("filter").value==="none"?"":$("filter").value}`;
-}
-function previewAdjust(){
- if(!has())return;
- render();
- const temp=makeCanvas(base.width,base.height),c=temp.getContext("2d");
- c.filter=adjustmentFilter();c.drawImage(base,0,0);
- ctx.clearRect(0,0,canvas.width,canvas.height);
- drawBackground(ctx);ctx.drawImage(temp,0,0);
- texts.forEach(t=>drawText(ctx,t,false));
-}
-[["bright","brightValue"],["contrast","contrastValue"],["sat","satValue"]].forEach(([a,b])=>{
- $(a).oninput=()=>{$(b).textContent=$(a).value;previewAdjust();};
-});
-$("filter").onchange=previewAdjust;
-$("applyAdjust").onclick=()=>{
- if(!has())return;
- save();
- const c=makeCanvas(base.width,base.height),b=c.getContext("2d");
- b.filter=adjustmentFilter();b.drawImage(base,0,0);
- base=c;render();say("Warna diterapkan.");
-};
-
-$("widthInput").oninput=()=>{
- if($("keepRatio").checked&&has()){
-  $("heightInput").value=Math.round(+$("widthInput").value*base.height/base.width);
- }
-};
-$("heightInput").oninput=()=>{
- if($("keepRatio").checked&&has()){
-  $("widthInput").value=Math.round(+$("heightInput").value*base.width/base.height);
- }
-};
-$("applyResize").onclick=()=>{
- if(!has())return;
- let w=Math.max(1,Math.min(8000,+$("widthInput").value||base.width));
- let h=Math.max(1,Math.min(8000,+$("heightInput").value||base.height));
- if($("keepRatio").checked){
-  const r=base.width/base.height;
-  if(w/base.width<h/base.height)h=Math.round(w/r);
-  else w=Math.round(h*r);
- }
- save();
- const c=makeCanvas(w,h);
- c.getContext("2d").drawImage(base,0,0,w,h);
- base=c;
- texts.forEach(t=>{t.x*=w/+$("widthInput").value;t.y*=h/+$("heightInput").value;t.size*=w/+$("widthInput").value;});
- render();say("Ukuran foto diubah.");
-};
-
-function transform(horizontal,vertical,rotation){
- if(!has())return;
- save();
- const w=base.width,h=base.height;
- const swap=Math.abs(rotation)===90;
- const c=makeCanvas(swap?h:w,swap?w:h),b=c.getContext("2d");
- b.translate(c.width/2,c.height/2);
- b.rotate(rotation*Math.PI/180);
- b.scale(horizontal?-1:1,vertical?-1:1);
- b.drawImage(base,-w/2,-h/2);
- base=c;
- texts.forEach(t=>{
-  const x=t.x-w/2,y=t.y-h/2;
-  if(rotation===90){t.x=c.width/2-y;t.y=c.height/2+x;}
-  else if(rotation===-90){t.x=c.width/2+y;t.y=c.height/2-x;}
-  else if(horizontal)t.x=w-t.x;
-  else if(vertical)t.y=h-t.y;
-  if(horizontal||vertical)t.angle=-t.angle;
-  if(rotation)t.angle+=rotation*Math.PI/180;
- });
- render();say("Transformasi selesai.");
-}
-$("rotateLeft").onclick=()=>transform(false,false,-90);
-$("rotateRight").onclick=()=>transform(false,false,90);
-$("flipH").onclick=()=>transform(true,false,0);
-$("flipV").onclick=()=>transform(false,true,0);
-
-$("applyColor").onclick=()=>{
- save();bgImage=null;render();say("Warna background diperbarui.");
-};
-$("bgFile").onchange=e=>{
- imageFile(e.target.files[0],img=>{
-  save();bgImage=img;render();say("Foto background dipasang.");
- });
-};
-$("removeBg").onclick=()=>{
- save();bgImage=null;render();say("Foto background dihapus.");
-};
-
-function exportPhoto(){
- if(!has()){say("Upload foto terlebih dahulu.");return;}
- const out=makeCanvas(base.width,base.height),c=out.getContext("2d");
- drawBackground(c);c.drawImage(base,0,0);
- texts.forEach(t=>drawText(c,t,false));
- const type=$("format").value;
- const quality=+$("quality").value/100;
- let data;
- if(type==="image/jpeg"){
-  const white=makeCanvas(out.width,out.height),w=white.getContext("2d");
-  w.fillStyle="#fff";w.fillRect(0,0,out.width,out.height);
-  w.drawImage(out,0,0);
-  data=white.toDataURL(type,quality);
- }else{
-  data=out.toDataURL(type,quality);
- }
- const a=document.createElement("a");
- a.href=data;
- a.download="imagepro-hasil."+(type==="image/jpeg"?"jpg":type==="image/webp"?"webp":"png");
- document.body.appendChild(a);a.click();a.remove();
- say("Hasil siap diunduh.");
-}
-$("download").onclick=exportPhoto;
-$("exportTop").onclick=exportPhoto;
-$("quality").oninput=e=>$("qualityValue").textContent=e.target.value;
-
-buttons();
-})();
+getInfo();
+renderHistory();
 </script>
 </body>
 </html>
