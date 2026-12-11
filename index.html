@@ -3,888 +3,775 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
 
-<title>SpeedLink - Tes Kecepatan Internet Gratis</title>
-<meta name="description" content="Tes kecepatan internet gratis dengan SpeedLink. Periksa download, upload, ping, dan jitter internet kamu.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://speedlink.pages.dev/">
+<title>SpeedLink - Tes Kecepatan Internet</title>
+<meta name="description" content="SpeedLink adalah alat untuk mengukur kecepatan download, upload, ping, dan jitter internet secara online.">
 
-<!-- GOOGLE SEARCH CONSOLE -->
+<meta name="google-adsense-account" content="ca-pub-4615053770380388">
 <meta name="google-site-verification" content="_B2y1g2DYicpZTq5kWer9slNLcNTV9b-KgLeK2noXPQ">
 
-<!-- GOOGLE ADSENSE -->
-<meta name="google-adsense-account" content="ca-pub-4615053770380388">
+<!-- CLOUDFLARE WEB ANALYTICS -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+data-cf-beacon='{"token":"9097cf66f36640fba0dc2a31eee97110"}'></script>
 
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101827;
- color:#fff;
-}
-
-header{
- background:#172438;
- padding:15px;
- text-align:center;
- border-bottom:1px solid #293950;
- position:sticky;
- top:0;
- z-index:10;
-}
-
-.logo-img{
- width:180px;
- height:55px;
- object-fit:contain;
- display:block;
- margin:0 auto 8px;
-}
-
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:8px;
-}
-
-nav button{
- background:transparent;
- color:#cbd5e1;
- border:0;
- padding:9px;
- cursor:pointer;
- font-size:13px;
-}
-
-nav button:hover{color:#38bdf8}
-
-.container{
- width:100%;
- max-width:900px;
- margin:auto;
- padding:18px;
-}
-
-.panel{
- background:#172438;
- border:1px solid #293950;
- border-radius:16px;
- padding:20px;
- margin-bottom:18px;
-}
-
-h1{
- text-align:center;
- font-size:25px;
- margin:8px 0;
-}
-
-.subtitle{
- text-align:center;
- color:#94a3b8;
- font-size:14px;
- line-height:1.6;
-}
-
-.ad-slot{
- background:#172438;
- border:1px dashed #475569;
- border-radius:10px;
- padding:10px;
- margin:15px auto;
- text-align:center;
- min-height:55px;
- overflow:hidden;
-}
-
-.ad-label{
- color:#64748b;
- font-size:10px;
- letter-spacing:2px;
- margin-bottom:6px;
-}
-
-.ad-slot iframe{max-width:100%}
-
-/* SPEEDOMETER */
-.speed-area{
- text-align:center;
- padding:12px 0 4px;
-}
-
-.gauge{
- width:290px;
- max-width:100%;
- height:190px;
- margin:10px auto 0;
- position:relative;
-}
-
-.gauge svg{
- width:100%;
- height:100%;
- overflow:visible;
-}
-
-.gauge-bg{
- fill:none;
- stroke:#334155;
- stroke-width:15;
- stroke-linecap:round;
-}
-
-.gauge-color{
- fill:none;
- stroke:#22c55e;
- stroke-width:15;
- stroke-linecap:round;
- stroke-dasharray:377;
- stroke-dashoffset:377;
- transition:stroke-dashoffset .4s,stroke .4s;
-}
-
-.needle{
- stroke:#f8fafc;
- stroke-width:4;
- stroke-linecap:round;
- transform-origin:150px 150px;
- transform:rotate(-135deg);
- transition:transform .4s;
-}
-
-.needle-center{fill:#38bdf8}
-
-.speed-number{
- font-size:43px;
- font-weight:bold;
- margin-top:-52px;
- position:relative;
-}
-
-.speed-unit{
- color:#94a3b8;
- font-size:13px;
- margin-top:3px;
-}
-
-.test-status{
- color:#38bdf8;
- font-size:13px;
- margin-top:18px;
- min-height:20px;
-}
-
-.start-btn{
- background:#0ea5e9;
- color:#fff;
- border:0;
- padding:15px 35px;
- border-radius:30px;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
- margin:17px 0 8px;
-}
-
-.start-btn:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
-
-.start-btn:hover{background:#0284c7}
-
-.results{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
- margin-top:18px;
-}
-
-.result{
- background:#101827;
- border-radius:12px;
- padding:15px 5px;
- text-align:center;
-}
-
-.result .value{
- font-size:22px;
- font-weight:bold;
- color:#38bdf8;
-}
-
-.result .name{
- color:#94a3b8;
- font-size:12px;
- margin-top:6px;
-}
-
-.info-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-
-.info-item{
- background:#101827;
- padding:13px;
- border-radius:10px;
- font-size:13px;
- color:#94a3b8;
-}
-
-.info-item strong{
- display:block;
- color:#fff;
- margin-top:6px;
- overflow-wrap:anywhere;
-}
-
-.history-row{
- display:flex;
- justify-content:space-between;
- gap:10px;
- border-bottom:1px solid #334155;
- padding:12px 0;
- font-size:13px;
-}
-
-.clear-btn{
- background:#334155;
- color:#fff;
- border:0;
- padding:9px 13px;
- border-radius:8px;
- cursor:pointer;
-}
-
-.page{display:none}
+body{margin:0;background:#07111f;color:white;font-family:Arial,sans-serif;text-align:center;padding:14px 12px 35px}
+h1{color:#32d6ff;margin:8px}
+h2,h3{color:#35dcff}
+.sub{color:#9aafc4;font-size:13px}
+.logo{display:block;width:180px;height:55px;object-fit:contain;margin:0 auto 6px}
+nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;max-width:500px;margin:17px auto}
+nav button{width:auto;margin:0;padding:10px 12px;font-size:12px;background:#20364e;color:white}
+nav button.active{background:#00bce8;color:#00121b}
+.panel{max-width:440px;margin:16px auto;background:#101f32;border:1px solid #263b52;border-radius:18px;padding:17px}
+.page{display:none;max-width:650px;margin:auto;text-align:left}
 .page.active{display:block}
-
-footer{
- text-align:center;
- padding:25px 15px;
- color:#94a3b8;
- font-size:12px;
- line-height:1.8;
-}
-
-footer a{
- color:#38bdf8;
- text-decoration:none;
- margin:0 7px;
-}
-
-@media(max-width:600px){
- .container{padding:12px}
- .panel{padding:15px}
- .results{grid-template-columns:repeat(3,1fr)}
- .result .value{font-size:18px}
- .gauge{width:270px}
-}
+.page .panel{max-width:100%;line-height:1.7}
+select,button{width:100%;padding:13px;border-radius:10px;border:0;font-size:15px;margin-top:9px}
+select{background:#20364e;color:white}
+button{background:#00bce8;color:#00121b;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.gauge{width:100%;max-width:340px;margin:auto}
+.gauge svg{width:100%;overflow:visible}
+.needle{stroke:#ffbd59;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px #ffbd59)}
+.speed{font-size:36px;font-weight:bold;color:#35dcff}
+.unit{font-size:13px;color:#9aafc4}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.metric{background:#1b3048;border-radius:12px;padding:13px}
+.metric strong{display:block;font-size:23px;color:#35dcff;margin-top:7px}
+.metric span{font-size:12px;color:#aabbd0}
+.status{font-size:13px;color:#ffca75;margin-top:12px;min-height:18px}
+.info{text-align:left;font-size:13px;line-height:1.8;color:#b9cde0;white-space:pre-line}
+.history{text-align:left;font-size:12px;line-height:1.8}
+.history-item{border-bottom:1px solid #2b4057;padding:10px 0}
+.clear{background:#334b64;color:white}
+.page p,.page li{color:#c1d0df;font-size:14px}
+.page a{color:#35dcff}
+footer{color:#8299ae;font-size:12px;margin:25px auto 0}
+.ad-slot{max-width:440px;margin:14px auto;text-align:center;overflow:hidden}
+.ad-label{font-size:10px;color:#71869b;margin:0 0 5px}
+.ad-link{display:inline-block;color:#35dcff;background:#101f32;border:1px solid #263b52;border-radius:9px;padding:10px 15px;text-decoration:none;font-size:13px}
 </style>
 </head>
 
 <body>
 
 <header>
-
-<img src="logo.png" alt="SpeedLink" class="logo-img"
- onerror="this.style.display='none'">
-
-<nav>
- <button onclick="showPage('home')">Beranda</button>
- <button onclick="showPage('about')">Tentang</button>
- <button onclick="showPage('privacy')">Privasi</button>
- <button onclick="showPage('contact')">Kontak</button>
-</nav>
-
+ <img class="logo" src="logo.png" alt="SpeedLink"
+ onerror="this.style.display='none';document.getElementById('textLogo').style.display='block'">
+ <h1 id="textLogo" style="display:none">⚡ SpeedLink</h1>
+ <div class="sub">Internet Speed Test &amp; Live Monitor</div>
 </header>
 
-<main class="container">
+<!-- ADSTERRA SOCIAL BAR -->
+<script data-cfasync="false" src="https://bauval.org/14/624108f64a6e826fa6fee4e402ab633c"></script>
 
-<!-- BERANDA -->
-<section id="home" class="page active">
+<nav>
+ <button class="active" onclick="showPage('home',this)">Beranda</button>
+ <button onclick="showPage('about',this)">Tentang</button>
+ <button onclick="showPage('privacy',this)">Privasi</button>
+ <button onclick="showPage('contact',this)">Kontak</button>
+</nav>
 
-<h1>Tes Kecepatan Internet</h1>
-
-<p class="subtitle">
-Ukur kecepatan koneksi internet kamu secara gratis.
-Periksa download, upload, ping dan jitter.
-</p>
-
-<!-- IKLAN 1: NATIVE BANNER -->
+<!-- ADSTERRA NATIVE BANNER -->
 <div class="ad-slot">
- <div class="ad-label">ADVERTISEMENT</div>
- <script async fetchpriority="high" data-cfasync="false"
- src="https://bauval.org/21/f5111578de558bb8761f9dd1ceac2ad1"></script>
+ <div class="ad-label">IKLAN</div>
+ <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/f5111578de558bb8761f9dd1ceac2ad1"></script>
  <div id="container-f5111578de558bb8761f9dd1ceac2ad1"></div>
 </div>
 
+<!-- BERANDA -->
+<main id="home" class="page active">
+
 <div class="panel">
+ <div class="info"><b>Pilih server pengujian</b></div>
 
-<div class="speed-area">
+ <select id="serverSelect">
+  <option value="cloudflare">Cloudflare Global</option>
+  <option value="singapore">LibreSpeed Singapore</option>
+ </select>
 
-<div class="gauge">
-<svg viewBox="0 0 300 175">
+ <div class="gauge">
+  <svg viewBox="0 0 300 190">
+   <path d="M20 150 A130 130 0 0 1 280 150"
+   fill="none" stroke="#263b52" stroke-width="15" stroke-linecap="round"/>
 
-<path class="gauge-bg"
- d="M30 150 A120 120 0 0 1 270 150"/>
+   <path id="gaugeArc"
+   d="M20 150 A130 130 0 0 1 280 150"
+   fill="none" stroke="#00d5ff" stroke-width="15"
+   stroke-linecap="round" stroke-dasharray="408.4"
+   stroke-dashoffset="408.4"/>
 
-<path class="gauge-color" id="gaugeColor"
- d="M30 150 A120 120 0 0 1 270 150"/>
+   <g id="labels"></g>
 
-<line class="needle" id="needle"
- x1="150" y1="150" x2="150" y2="48"/>
+   <line id="needle" class="needle"
+   x1="150" y1="150" x2="150" y2="48"
+   transform="rotate(-90 150 150)"/>
 
-<circle class="needle-center" cx="150" cy="150" r="9"/>
+   <circle cx="150" cy="150" r="9" fill="#ffbd59"/>
+  </svg>
+ </div>
 
-</svg>
+ <div class="speed"><span id="speed">0.00</span></div>
+ <div class="unit">Mbps</div>
+
+ <div class="metrics">
+  <div class="metric">
+   <span>DOWNLOAD</span>
+   <strong id="download">--</strong>
+   <span>Mbps</span>
+  </div>
+
+  <div class="metric">
+   <span>UPLOAD</span>
+   <strong id="upload">--</strong>
+   <span>Mbps</span>
+  </div>
+
+  <div class="metric">
+   <span>PING</span>
+   <strong id="ping">--</strong>
+   <span>ms</span>
+  </div>
+
+  <div class="metric">
+   <span>JITTER</span>
+   <strong id="jitter">--</strong>
+   <span>ms</span>
+  </div>
+ </div>
+
+ <div class="status" id="status">Siap melakukan pengujian</div>
+ <button id="startBtn" onclick="toggleMonitor()">MULAI PEMANTAUAN</button>
 </div>
 
-<div class="speed-number" id="speedNumber">0.00</div>
-<div class="speed-unit">Mbps</div>
-
-<div class="test-status" id="status">
-Siap melakukan tes kecepatan
-</div>
-
-<button class="start-btn" id="startBtn" onclick="startTest()">
-MULAI TES
-</button>
-
-</div>
-
-<div class="results">
-
-<div class="result">
-<div class="value" id="download">0.00</div>
-<div class="name">↓ DOWNLOAD Mbps</div>
-</div>
-
-<div class="result">
-<div class="value" id="upload">0.00</div>
-<div class="name">↑ UPLOAD Mbps</div>
-</div>
-
-<div class="result">
-<div class="value" id="ping">0</div>
-<div class="name">PING ms</div>
-</div>
-
-</div>
-
-<div class="results">
-
-<div class="result">
-<div class="value" id="jitter">0</div>
-<div class="name">JITTER ms</div>
-</div>
-
-<div class="result">
-<div class="value" id="testServer">Cloudflare</div>
-<div class="name">SERVER</div>
-</div>
-
-<div class="result">
-<div class="value" id="testQuality">-</div>
-<div class="name">KUALITAS</div>
-</div>
-
-</div>
-</div>
-
-<!-- IKLAN 2: SOCIAL BAR -->
-<div class="ad-slot">
-<div class="ad-label">ADVERTISEMENT</div>
-<script data-cfasync="false"
-src="https://bauval.org/14/624108f64a6e826fa6fee4e402ab633c"></script>
-</div>
-
-<!-- IKLAN 3: BANNER 320x50 -->
-<div class="ad-slot">
-<div class="ad-label">ADVERTISEMENT</div>
-<script>
-atOptions = {
- 'key' : 'b591ee65405daa27f13316217b383eb8',
- 'format' : 'iframe',
- 'height' : 50,
- 'width' : 320,
- 'params' : {}
-};
-</script>
-<script data-cfasync="false"
-src="https://bauval.org/22/b591ee65405daa27f13316217b383eb8"></script>
-</div>
-
-<!-- INFORMASI JARINGAN -->
 <div class="panel">
-
-<h3>Informasi Jaringan</h3>
-
-<div class="info-grid">
-
-<div class="info-item">
-Alamat IP
-<strong id="ip">Memuat...</strong>
+ <h3>📡 Informasi ISP</h3>
+ <button onclick="detectISP()">DETEKSI ISP</button>
+ <div class="info" id="ispInfo">ISP: Belum diketahui
+IP: --
+Lokasi: --</div>
 </div>
 
-<div class="info-item">
-Penyedia Internet
-<strong id="isp">Memuat...</strong>
-</div>
-
-<div class="info-item">
-Lokasi
-<strong id="location">Memuat...</strong>
-</div>
-
-<div class="info-item">
-Jenis koneksi
-<strong id="connection">Browser</strong>
-</div>
-
-</div>
-</div>
-
-<!-- IKLAN 4: DIRECT LINK -->
+<!-- ADSTERRA BANNER 320x50 -->
 <div class="ad-slot">
-<div class="ad-label">ADVERTISEMENT</div>
-<a href="https://araplhn.org/4/d8ef49b5f2130056a48c44233a1e24da"
-target="_blank" rel="sponsored noopener noreferrer"
-style="color:#38bdf8;text-decoration:none;font-weight:bold">
-Kunjungi Sponsor
-</a>
+ <div class="ad-label">IKLAN</div>
+
+ <script>
+ atOptions = {
+  'key' : 'b591ee65405daa27f13316217b383eb8',
+  'format' : 'iframe',
+  'height' : 50,
+  'width' : 320,
+  'params' : {}
+ };
+ </script>
+
+ <script data-cfasync="false" src="https://bauval.org/22/b591ee65405daa27f13316217b383eb8"></script>
 </div>
 
-<!-- RIWAYAT -->
 <div class="panel">
-
-<h3>Riwayat Tes</h3>
-
-<div id="history">
-<p class="subtitle">Belum ada riwayat tes.</p>
+ <h3>📊 Riwayat Pengujian</h3>
+ <div id="history" class="history">Memuat riwayat...</div>
+ <button class="clear" onclick="clearHistory()">HAPUS RIWAYAT</button>
 </div>
 
-<button class="clear-btn" onclick="clearHistory()">
-Hapus Riwayat
-</button>
-
-</div>
-
-<!-- IKLAN 5 -->
-<div class="ad-slot">
-<div class="ad-label">ADVERTISEMENT</div>
-<script data-cfasync="false"
-src="https://abscloud.org/1/ef6048ed16d2c581950649375b9290ec"></script>
-</div>
-
-</section>
+</main>
 
 <!-- TENTANG -->
 <section id="about" class="page">
+ <div class="panel">
+  <h2>Tentang SpeedLink</h2>
 
-<div class="panel">
+  <p>SpeedLink adalah alat pengujian kecepatan internet berbasis website yang dirancang untuk membantu pengguna mengetahui kondisi koneksi internet mereka.</p>
 
-<h1>Tentang SpeedLink</h1>
+  <p>SpeedLink menyediakan informasi mengenai:</p>
 
-<p>
-SpeedLink adalah layanan tes kecepatan internet gratis
-berbasis browser. Pengguna dapat mengukur download,
-upload, ping, dan jitter dari perangkat masing-masing.
-</p>
+  <ul>
+   <li><b>Download:</b> kecepatan menerima data dari internet.</li>
+   <li><b>Upload:</b> kecepatan mengirim data ke internet.</li>
+   <li><b>Ping:</b> waktu respons koneksi dalam milidetik.</li>
+   <li><b>Jitter:</b> perubahan waktu respons ping.</li>
+  </ul>
 
-<p>
-Hasil pengukuran dapat dipengaruhi oleh kondisi jaringan,
-perangkat, browser, dan server pengujian.
-</p>
+  <p>Pengguna dapat memilih server pengujian yang tersedia dan memantau perubahan kecepatan internet melalui speedometer.</p>
 
-</div>
+  <p>SpeedLink dibuat untuk tujuan informasi dan edukasi. Hasil pengukuran dapat berbeda tergantung perangkat, jaringan, lokasi, dan kondisi server.</p>
+
+  <p><b>Nama layanan:</b> SpeedLink</p>
+ </div>
 </section>
 
 <!-- PRIVASI -->
 <section id="privacy" class="page">
+ <div class="panel">
+  <h2>Kebijakan Privasi</h2>
+  <p><b>Terakhir diperbarui: 12 Desember 2026</b></p>
 
-<div class="panel">
+  <h3>1. Informasi yang Dikumpulkan</h3>
+  <p>SpeedLink tidak meminta pengguna membuat akun atau memasukkan nama dan kata sandi untuk menggunakan fitur tes kecepatan internet.</p>
 
-<h1>Kebijakan Privasi</h1>
+  <p>Ketika pengguna menjalankan pengujian, informasi teknis seperti alamat IP dapat diproses oleh server pengujian yang dipilih untuk melayani permintaan internet.</p>
 
-<p>
-SpeedLink dapat menggunakan penyimpanan lokal browser
-untuk menyimpan riwayat hasil tes pada perangkat pengguna.
-</p>
+  <h3>2. Deteksi ISP dan Lokasi</h3>
+  <p>Fitur deteksi ISP menggunakan layanan pihak ketiga ipapi.co. Jika pengguna menekan tombol Deteksi ISP, permintaan dikirim ke layanan tersebut untuk memperoleh informasi seperti alamat IP publik, penyedia internet, dan perkiraan lokasi berdasarkan IP.</p>
 
-<p>
-Situs ini dapat menggunakan layanan pihak ketiga seperti
-layanan analitik dan jaringan periklanan. Layanan tersebut
-dapat menggunakan cookie atau teknologi sejenis sesuai
-kebijakan masing-masing penyedia.
-</p>
+  <h3>3. Penyimpanan Riwayat</h3>
+  <p>Riwayat pengujian disimpan secara lokal di browser perangkat menggunakan teknologi localStorage. Riwayat tersebut tidak dikirim ke server SpeedLink. Pengguna dapat menghapusnya melalui tombol Hapus Riwayat atau dengan menghapus data browser.</p>
 
-<p>
-SpeedLink tidak meminta kata sandi atau informasi pribadi
-untuk menjalankan tes kecepatan.
-</p>
+  <h3>4. Layanan Pihak Ketiga</h3>
+  <p>SpeedLink menggunakan layanan pengujian pihak ketiga, termasuk Cloudflare atau server LibreSpeed yang dipilih pengguna, serta ipapi.co untuk deteksi ISP. Layanan tersebut memiliki kebijakan privasi masing-masing.</p>
 
-</div>
+  <h3>5. Cookie dan Iklan</h3>
+  <p>SpeedLink dapat menampilkan iklan dari penyedia pihak ketiga, termasuk Google AdSense dan Adsterra. Penyedia iklan dapat menggunakan cookie atau teknologi serupa sesuai kebijakan privasi dan pengaturan masing-masing layanan.</p>
+
+  <h3>6. Analitik</h3>
+  <p>SpeedLink menggunakan Cloudflare Web Analytics untuk memperoleh statistik penggunaan website.</p>
+
+  <h3>7. Keamanan dan Penyimpanan Data</h3>
+  <p>Riwayat lokal bergantung pada browser. Jika data browser dihapus atau pengguna berganti perangkat, riwayat dapat hilang.</p>
+
+  <h3>8. Perubahan Kebijakan</h3>
+  <p>Kebijakan ini dapat diperbarui apabila fitur atau layanan SpeedLink berubah.</p>
+
+  <h3>9. Hubungi Kami</h3>
+  <p>Jika memiliki pertanyaan mengenai kebijakan privasi ini, silakan hubungi kami melalui halaman Kontak.</p>
+ </div>
 </section>
 
 <!-- KONTAK -->
 <section id="contact" class="page">
+ <div class="panel">
+  <h2>Hubungi Kami</h2>
 
-<div class="panel">
+  <p>Terima kasih telah menggunakan SpeedLink.</p>
 
-<h1>Kontak</h1>
+  <p>Jika Anda memiliki pertanyaan, menemukan kesalahan, atau ingin memberikan saran untuk pengembangan SpeedLink, silakan hubungi kami melalui email.</p>
 
-<p class="subtitle">
-Untuk pertanyaan, saran, atau laporan masalah,
-silakan hubungi pengelola SpeedLink.
-</p>
+  <p><b>Email:</b></p>
+  <p><a id="emailLink" href="#">Memuat alamat email...</a></p>
 
-<p style="text-align:center">
-Email: ganti-dengan-email-kamu
-</p>
-
-</div>
+  <p>Kami akan berusaha menanggapi pesan yang masuk sebaik mungkin.</p>
+ </div>
 </section>
 
-</main>
-
-<footer>
-
-<div>© 2026 SpeedLink. Tes Kecepatan Internet Gratis.</div>
-
-<div>
-<a href="#" onclick="showPage('home');return false">Beranda</a>
-<a href="#" onclick="showPage('about');return false">Tentang</a>
-<a href="#" onclick="showPage('privacy');return false">Privasi</a>
-<a href="#" onclick="showPage('contact');return false">Kontak</a>
+<!-- ADSTERRA DIRECT LINK -->
+<div class="ad-slot">
+ <div class="ad-label">TAUTAN SPONSOR</div>
+ <a class="ad-link"
+ href="https://araplhn.org/4/d8ef49b5f2130056a48c44233a1e24da"
+ target="_blank" rel="nofollow sponsored noopener">
+ Kunjungi Sponsor
+ </a>
 </div>
 
+<!-- ADSTERRA SCRIPT -->
+<script data-cfasync="false" src="https://abscloud.org/1/ef6048ed16d2c581950649375b9290ec"></script>
+
+<footer>
+ © 2026 SpeedLink. Semua hak dilindungi.
 </footer>
 
 <script>
-const $ = id => document.getElementById(id);
 
-function showPage(page){
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.remove('active');
- });
- $(page).classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
+// EMAIL KONTAK
+const CONTACT_EMAIL="mangujan1401@gmail.com";
+
+function $(id){
+ return document.getElementById(id);
 }
 
-function setGauge(value){
+$("emailLink").textContent=CONTACT_EMAIL;
+$("emailLink").href="mailto:"+CONTACT_EMAIL;
 
- const max=100;
- const ratio=Math.min(Math.max(value/max,0),1);
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
 
- const angle=-135+(ratio*270);
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
 
- $('needle').style.transform=`rotate(${angle+135}deg)`;
+ window.scrollTo(0,0);
+}
 
- $('gaugeColor').style.strokeDashoffset=377-(377*ratio);
-
- if(value<10){
-  $('gaugeColor').style.stroke='#ef4444';
- }else if(value<30){
-  $('gaugeColor').style.stroke='#eab308';
- }else{
-  $('gaugeColor').style.stroke='#22c55e';
+const servers={
+ cloudflare:{name:"Cloudflare Global",type:"cloudflare"},
+ singapore:{
+  name:"LibreSpeed Singapore",
+  type:"librespeed",
+  base:"https://speedtest.dsgroupmedia.com"
  }
+};
 
- $('speedNumber').textContent=Number(value).toFixed(2);
+let active=false,monitorToken=0;
+let needleAngle=-90,targetAngle=-90,needleVelocity=0;
+let animationRunning=false,currentMax=50,lastResult=null;
+
+const gaugeArc=$("gaugeArc"),gaugeLength=408.4;
+
+function getServer(){
+ return servers[$("serverSelect").value];
 }
 
-function measurePing(){
+function createLabels(max){
+ const group=$("labels");
+ group.innerHTML="";
 
- return new Promise(async(resolve,reject)=>{
+ [0,.25,.5,.75,1].forEach(p=>{
+  const angle=(-180+p*180)*Math.PI/180;
+  const x=150+Math.cos(angle)*105;
+  const y=150+Math.sin(angle)*105;
 
-  let values=[];
+  const t=document.createElementNS("http://www.w3.org/2000/svg","text");
 
-  try{
+  t.setAttribute("x",x);
+  t.setAttribute("y",y+4);
+  t.setAttribute("fill","#9aafc4");
+  t.setAttribute("font-size","10");
+  t.setAttribute("text-anchor","middle");
 
-   for(let i=0;i<5;i++){
-
-    const start=performance.now();
-
-    const response=await fetch(
-     'https://speed.cloudflare.com/__down?bytes=0&cache='+Math.random(),
-     {cache:'no-store'}
-    );
-
-    if(!response.ok) throw new Error('Ping gagal');
-
-    values.push(performance.now()-start);
-   }
-
-   const avg=values.reduce((a,b)=>a+b,0)/values.length;
-
-   const jitter=Math.max(...values)-Math.min(...values);
-
-   resolve({ping:avg,jitter:jitter});
-
-  }catch(error){
-   reject(error);
-  }
-
+  t.textContent=Math.round(max*p);
+  group.appendChild(t);
  });
-
 }
 
-async function measureDownload(){
+function getMaxSpeed(v){
+ return v<=50?50:v<=100?100:300;
+}
 
- const sizes=[1000000,3000000,5000000];
+function animateNeedle(){
+ if(!animationRunning)return;
 
- let totalBytes=0;
- const start=performance.now();
+ const diff=targetAngle-needleAngle;
 
- for(const size of sizes){
+ needleVelocity+=diff*(diff<0?.34:.19);
+ needleVelocity*=.72;
+ needleAngle+=needleVelocity;
 
-  const response=await fetch(
-   'https://speed.cloudflare.com/__down?bytes='+size+'&cache='+Math.random(),
-   {cache:'no-store'}
+ const vibration=Math.abs(diff)>.5?(Math.random()-.5)*.55:0;
+
+ $("needle").setAttribute(
+  "transform",
+  `rotate(${needleAngle+vibration} 150 150)`
+ );
+
+ if(Math.abs(diff)<.12&&Math.abs(needleVelocity)<.12){
+  needleAngle=targetAngle;
+  needleVelocity=0;
+
+  $("needle").setAttribute(
+   "transform",
+   `rotate(${needleAngle} 150 150)`
   );
 
-  if(!response.ok) throw new Error('Download gagal');
-
-  const data=await response.arrayBuffer();
-
-  totalBytes+=data.byteLength;
-
-  const elapsed=(performance.now()-start)/1000;
-
-  const speed=(totalBytes*8/1000000)/elapsed;
-
-  setGauge(speed);
- }
-
- const seconds=(performance.now()-start)/1000;
-
- return (totalBytes*8/1000000)/seconds;
-}
-
-async function measureUpload(){
-
- const size=3000000;
- const data=new Uint8Array(size);
-
- if(window.crypto && crypto.getRandomValues){
-
-  for(let i=0;i<size;i+=65536){
-
-   crypto.getRandomValues(
-    data.subarray(i,Math.min(i+65536,size))
-   );
-
-  }
- }
-
- const start=performance.now();
-
- const response=await fetch(
-  'https://speed.cloudflare.com/__up?cache='+Math.random(),
-  {
-   method:'POST',
-   body:data,
-   cache:'no-store'
-  }
- );
-
- if(!response.ok) throw new Error('Upload gagal');
-
- await response.text();
-
- const seconds=(performance.now()-start)/1000;
-
- return (size*8/1000000)/seconds;
-}
-
-function saveHistory(d,u,p,j){
-
- let list=JSON.parse(
-  localStorage.getItem('speedlink_history')||'[]'
- );
-
- list.unshift({
-  date:new Date().toLocaleString('id-ID'),
-  download:d.toFixed(2),
-  upload:u.toFixed(2),
-  ping:p.toFixed(0),
-  jitter:j.toFixed(0)
- });
-
- list=list.slice(0,10);
-
- localStorage.setItem(
-  'speedlink_history',
-  JSON.stringify(list)
- );
-
- showHistory();
-}
-
-function showHistory(){
-
- let list=JSON.parse(
-  localStorage.getItem('speedlink_history')||'[]'
- );
-
- if(!list.length){
-
-  $('history').innerHTML=
-   '<p class="subtitle">Belum ada riwayat tes.</p>';
-
+  animationRunning=false;
   return;
  }
 
- $('history').innerHTML=list.map(item=>`
+ requestAnimationFrame(animateNeedle);
+}
 
-  <div class="history-row">
+function showSpeed(value){
+ value=Math.max(0,value);
 
-   <div>${item.date}</div>
+ const max=getMaxSpeed(value);
 
-   <div>
-    ↓ ${item.download} |
-    ↑ ${item.upload} |
-    ${item.ping} ms
-   </div>
+ if(max!==currentMax){
+  currentMax=max;
+  createLabels(max);
+ }
 
-  </div>
+ const percent=Math.min(value/max,1);
 
- `).join('');
+ $("speed").textContent=value.toFixed(2);
+ targetAngle=-90+percent*180;
 
+ if(!animationRunning){
+  animationRunning=true;
+  requestAnimationFrame(animateNeedle);
+ }
+
+ gaugeArc.style.strokeDashoffset=gaugeLength*(1-percent);
+}
+
+createLabels(50);
+
+async function pingTest(server){
+ const times=[];
+
+ for(let i=0;i<4;i++){
+  const url=server.type==="cloudflare"
+   ?"https://speed.cloudflare.com/cdn-cgi/trace?t="+Math.random()
+   :server.base+"/backend/empty.php?cors=true&t="+Math.random();
+
+  const start=performance.now();
+
+  const response=await fetch(url,{cache:"no-store"});
+
+  if(!response.ok)throw Error("Ping gagal");
+
+  times.push(performance.now()-start);
+ }
+
+ const avg=times.reduce((a,b)=>a+b,0)/times.length;
+
+ const jitter=times.slice(1).reduce(
+  (s,t,i)=>s+Math.abs(t-times[i]),0
+ )/(times.length-1);
+
+ return {ping:avg,jitter};
+}
+
+async function downloadSample(server,duration=3000){
+ let total=0;
+ const start=performance.now();
+
+ while(performance.now()-start<duration&&active){
+
+  const url=server.type==="cloudflare"
+   ?"https://speed.cloudflare.com/__down?bytes=2000000&x="+Math.random()
+   :server.base+"/backend/garbage.php?ckSize=4&cors=true&x="+Math.random();
+
+  const controller=new AbortController();
+
+  const timer=setTimeout(
+   ()=>controller.abort(),
+   Math.max(500,duration-(performance.now()-start))
+  );
+
+  try{
+   const response=await fetch(url,{
+    cache:"no-store",
+    signal:controller.signal
+   });
+
+   if(!response.ok)throw Error("Download gagal");
+
+   if(response.body){
+    const reader=response.body.getReader();
+
+    while(active){
+     const item=await reader.read();
+
+     if(item.done)break;
+
+     total+=item.value.byteLength;
+
+     const seconds=(performance.now()-start)/1000;
+
+     showSpeed(
+      total*8/1000000/Math.max(seconds,.1)
+     );
+
+     if(performance.now()-start>=duration){
+      await reader.cancel();
+      break;
+     }
+    }
+   }else{
+    const data=await response.arrayBuffer();
+    total+=data.byteLength;
+   }
+
+  }catch(e){
+   if(e.name!=="AbortError")throw e;
+  }finally{
+   clearTimeout(timer);
+  }
+ }
+
+ return total*8/1000000/
+ Math.max((performance.now()-start)/1000,.1);
+}
+
+function randomData(size){
+ const data=new Uint8Array(size);
+
+ for(let i=0;i<size;i+=65536){
+  crypto.getRandomValues(
+   data.subarray(i,Math.min(i+65536,size))
+  );
+ }
+
+ return data;
+}
+
+async function uploadTest(server){
+ const size=500000;
+ const data=randomData(size);
+ const start=performance.now();
+
+ const url=server.type==="cloudflare"
+  ?"https://speed.cloudflare.com/__up"
+  :server.base+"/backend/empty.php?cors=true";
+
+ const response=await fetch(url,{
+  method:"POST",
+  body:data,
+  headers:{"Content-Type":"application/octet-stream"}
+ });
+
+ if(!response.ok)throw Error("Upload gagal");
+
+ await response.text();
+
+ return size*8/1000000/
+ ((performance.now()-start)/1000);
+}
+
+function readHistory(){
+ try{
+  const data=JSON.parse(
+   localStorage.getItem("speedlinkHistory")||"[]"
+  );
+
+  return Array.isArray(data)?data:[];
+ }catch(e){
+  return [];
+ }
+}
+
+function saveHistory(result){
+ try{
+  const history=readHistory();
+
+  history.unshift({
+   date:new Date().toLocaleString("id-ID"),
+   server:result.server,
+   download:Number(result.download)||0,
+   upload:Number(result.upload)||0,
+   ping:Number(result.ping)||0,
+   jitter:Number(result.jitter)||0
+  });
+
+  localStorage.setItem(
+   "speedlinkHistory",
+   JSON.stringify(history.slice(0,20))
+  );
+
+  showHistory();
+  return true;
+
+ }catch(e){
+  $("status").textContent="Riwayat gagal disimpan oleh browser";
+  return false;
+ }
+}
+
+function showHistory(){
+ const history=readHistory();
+ const box=$("history");
+
+ box.innerHTML="";
+
+ if(!history.length){
+  box.textContent="Belum ada riwayat pengujian";
+  return;
+ }
+
+ history.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="history-item";
+
+  const title=document.createElement("b");
+  title.textContent=item.date||"Tanggal tidak diketahui";
+
+  const detail=document.createElement("div");
+
+  detail.textContent=
+   (item.server||"Server")+
+   " | Download: "+
+   Number(item.download||0).toFixed(2)+
+   " Mbps | Upload: "+
+   Number(item.upload||0).toFixed(2)+" Mbps";
+
+  const detail2=document.createElement("div");
+
+  detail2.textContent=
+   "Ping: "+
+   Number(item.ping||0).toFixed(1)+
+   " ms | Jitter: "+
+   Number(item.jitter||0).toFixed(1)+" ms";
+
+  div.append(title,detail,detail2);
+  box.appendChild(div);
+ });
 }
 
 function clearHistory(){
-
- if(confirm('Hapus semua riwayat tes?')){
-
-  localStorage.removeItem('speedlink_history');
-
-  showHistory();
- }
-
-}
-
-async function startTest(){
-
- const btn=$('startBtn');
-
- btn.disabled=true;
- btn.textContent='SEDANG TES...';
-
- $('download').textContent='...';
- $('upload').textContent='...';
- $('ping').textContent='...';
- $('jitter').textContent='...';
- $('testQuality').textContent='...';
+ if(!confirm("Yakin ingin menghapus semua riwayat?"))return;
 
  try{
+  localStorage.removeItem("speedlinkHistory");
+  showHistory();
+  $("status").textContent="Riwayat berhasil dihapus";
+ }catch(e){
+  $("status").textContent="Tidak dapat menghapus riwayat";
+ }
+}
 
-  $('status').textContent='Mengukur ping dan jitter...';
+function stopMonitor(){
+ active=false;
+ monitorToken++;
 
-  const pingData=await measurePing();
+ $("startBtn").textContent="MULAI PEMANTAUAN";
+ $("startBtn").disabled=false;
+ $("serverSelect").disabled=false;
 
-  $('ping').textContent=pingData.ping.toFixed(0);
-  $('jitter').textContent=pingData.jitter.toFixed(0);
+ $("status").textContent="Pemantauan dihentikan";
 
-  $('status').textContent='Mengukur kecepatan download...';
+ if(lastResult){
+  saveHistory(lastResult);
+  lastResult=null;
+ }
+}
 
-  const download=await measureDownload();
+async function toggleMonitor(){
+ if(active){
+  stopMonitor();
+  return;
+ }
 
-  $('download').textContent=download.toFixed(2);
+ await startMonitor();
+}
 
-  setGauge(download);
+async function startMonitor(){
+ if(active)return;
 
-  $('status').textContent='Mengukur kecepatan upload...';
+ active=true;
 
-  const upload=await measureUpload();
+ const token=++monitorToken;
+ const server=getServer();
 
-  $('upload').textContent=upload.toFixed(2);
+ $("serverSelect").disabled=true;
+ $("startBtn").textContent="HENTIKAN PEMANTAUAN";
+ $("status").textContent="Memulai pengujian...";
 
-  let quality='Baik';
+ $("download").textContent="--";
+ $("upload").textContent="--";
+ $("ping").textContent="--";
+ $("jitter").textContent="--";
 
-  if(download<5){
-   quality='Rendah';
-  }else if(download>=25){
-   quality='Bagus';
+ const result={
+  server:server.name,
+  download:0,
+  upload:0,
+  ping:0,
+  jitter:0
+ };
+
+ lastResult=result;
+
+ try{
+  $("status").textContent="Mengukur ping dan jitter...";
+
+  const p=await pingTest(server);
+
+  if(!active||token!==monitorToken)return;
+
+  result.ping=p.ping;
+  result.jitter=p.jitter;
+
+  $("ping").textContent=p.ping.toFixed(1);
+  $("jitter").textContent=p.jitter.toFixed(1);
+
+  $("status").textContent="Mengukur upload...";
+
+  try{
+   result.upload=await uploadTest(server);
+  }catch(e){
+   result.upload=0;
   }
 
-  $('testQuality').textContent=quality;
+  if(!active||token!==monitorToken)return;
 
-  saveHistory(
-   download,
-   upload,
-   pingData.ping,
-   pingData.jitter
-  );
+  $("upload").textContent=
+   result.upload>0?result.upload.toFixed(2):"Gagal";
 
-  $('status').textContent='Tes selesai!';
+  saveHistory(result);
+
+  let cycles=0;
+
+  while(active&&token===monitorToken){
+
+   $("status").textContent="Pemantauan langsung berjalan...";
+
+   const speed=await downloadSample(server,3000);
+
+   if(!active||token!==monitorToken)break;
+
+   if(speed>0){
+    result.download=speed;
+    $("download").textContent=speed.toFixed(2);
+    showSpeed(speed);
+   }
+
+   cycles++;
+
+   if(cycles%5===0){
+    try{
+     const newPing=await pingTest(server);
+
+     if(!active||token!==monitorToken)break;
+
+     result.ping=newPing.ping;
+     result.jitter=newPing.jitter;
+
+     $("ping").textContent=newPing.ping.toFixed(1);
+     $("jitter").textContent=newPing.jitter.toFixed(1);
+
+    }catch(e){}
+   }
+
+   await new Promise(resolve=>setTimeout(resolve,500));
+  }
 
  }catch(error){
 
-  console.error(error);
-
-  $('status').textContent=
-   'Tes gagal. Periksa koneksi atau coba lagi.';
-
-  $('testQuality').textContent='Gagal';
+  if(active){
+   $("status").textContent=
+    "Gagal: "+(error.message||"Periksa koneksi");
+  }
 
  }finally{
 
-  btn.disabled=false;
-  btn.textContent='ULANGI TES';
+  if(token===monitorToken){
+   active=false;
 
+   $("serverSelect").disabled=false;
+   $("startBtn").textContent="MULAI PEMANTAUAN";
+   $("startBtn").disabled=false;
+  }
  }
-
 }
 
-async function loadNetworkInfo(){
+async function detectISP(){
+ $("ispInfo").textContent="Sedang mendeteksi...";
 
  try{
+  const response=await fetch("https://ipapi.co/json/");
 
-  const response=await fetch('https://ipapi.co/json/');
+  if(!response.ok)throw Error();
 
   const data=await response.json();
 
-  $('ip').textContent=data.ip||'Tidak tersedia';
+  $("ispInfo").textContent=
+   "ISP: "+(data.org||data.asn||"Tidak diketahui")+
+   "\nIP: "+(data.ip||"--")+
+   "\nLokasi: "+(data.city||"--")+
+   ", "+(data.region||"")+
+   ", "+(data.country_name||"");
 
-  $('isp').textContent=data.org||'Tidak tersedia';
-
-  $('location').textContent=
-   [data.city,data.region,data.country_name]
-   .filter(Boolean).join(', ')||'Tidak tersedia';
-
- }catch(error){
-
-  $('ip').textContent='Tidak tersedia';
-  $('isp').textContent='Tidak tersedia';
-  $('location').textContent='Tidak tersedia';
-
+ }catch(e){
+  $("ispInfo").textContent="Deteksi gagal. Coba lagi nanti.";
  }
-
- if(navigator.connection){
-
-  $('connection').textContent=
-   navigator.connection.effectiveType||'Browser';
-
- }
-
 }
 
 showHistory();
-loadNetworkInfo();
+
 </script>
-
-<!-- CLOUDFLARE WEB ANALYTICS -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-data-cf-beacon='{"token":"9097cf66f36640fba0dc2a31eee97110"}'></script>
-
 </body>
 </html>
